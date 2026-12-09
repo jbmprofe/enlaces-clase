@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recursos y enlaces de clase</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --card-bg: #ffffff;
+      --border-light: #e2e8f0;
+      
+      /* Colores por categoría */
+      --accent-streamlit: #0284c7; /* Azul cielo */
+      --accent-pdf: #dc2626;       /* Rojo documento */
+      --accent-otros: #059669;     /* Verde esmeralda */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Cabecera y barra de filtros */
+    header {
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .filtros {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-filtro {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-filtro:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-filtro.activo {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Rejilla de 3 columnas */
+    .grid-columnas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .grid-columnas {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Contenedor de cada columna */
+    .columna {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-light);
+      border-top-width: 5px;
+    }
+
+    .col-streamlit { border-top-color: var(--accent-streamlit); }
+    .col-pdf       { border-top-color: var(--accent-pdf); }
+    .col-otros     { border-top-color: var(--accent-otros); }
+
+    .columna h2 {
+      font-size: 1.15rem;
+      margin: 0 0 1rem 0;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #0f172a;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      margin-bottom: 0.65rem;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    li.oculto {
+      display: none;
+    }
+
+    /* Tarjetas individuales de enlace */
+    a.tarjeta-link {
+      display: block;
+      background: #f8fafc;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.98rem;
+      transition: all 0.15s ease-in-out;
+    }
+
+    a.tarjeta-link:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .col-streamlit a.tarjeta-link:hover { border-color: var(--accent-streamlit); color: var(--accent-streamlit); }
+    .col-pdf a.tarjeta-link:hover       { border-color: var(--accent-pdf); color: var(--accent-pdf); }
+    .col-otros a.tarjeta-link:hover     { border-color: var(--accent-otros); color: var(--accent-otros); }
+
+    a.tarjeta-destacada {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    /* Fila superior dentro de la tarjeta (título + etiquetas) */
+    .tarjeta-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .etiquetas {
+      display: flex;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-3eso {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .badge-4eso {
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+
+    .descripcion {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .vacio-aviso {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Enlaces y recursos de clase</h1>
+    <div class="filtros" role="group" aria-label="Filtrar recursos por curso">
+      <button class="btn-filtro activo" data-filtro="todos">Todos</button>
+      <button class="btn-filtro" data-filtro="3eso">3.º ESO</button>
+      <button class="btn-filtro" data-filtro="4eso">4.º ESO</button>
+    </div>
+  </header>
+
+  <main class="grid-columnas">
+    <!-- =================================================================== -->
+    <!-- dirección del pdf de esta página en proton.me:https://tinyurl.com/links-pzjbm -->
+    <!-- =================================================================== -->
+    <!-- COLUMNA 1: APPS DE STREAMLIT Y REGISTRO DE VISITAS                  -->
+    <!-- =================================================================== -->
+    <section class="columna col-streamlit">
+      <h2>📊 Apps Streamlit y Registro</h2>
+      <ul>
+        <!-- data-curso="todos" hace que este elemento se muestre siempre -->
+        <li data-curso="todos">
+          <a class="tarjeta-link tarjeta-destacada" href="https://docs.google.com/spreadsheets/d/1IG_IXH3mvbfKKOdbHA7PuZ08avQ8C3_4cBRZeE2eHKU/edit?gid=0#gid=0" target="_blank" rel="noopener">
+            Registro de visitas a Streamlit
+            <span class="descripcion">Hoja de cálculo de seguimiento</span>
+          </a>
+        </li>
+
+        <li data-curso="3eso">
+          <a class="tarjeta-link" href="https://app-eso-mates001.streamlit.app" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>Decimal a fracción</span>
+              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+            </div>
+          </a>
+        </li>
+
+        <li data-curso="3eso">
+          <a class="tarjeta-link" href="https://app-eso-mates002.streamlit.app" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>Fracción unitaria</span>
+              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+            </div>
+          </a>
+        </li>
+
+        <li data-curso="3eso 4eso">
+          <a class="tarjeta-link" href="https://app-eso-mates003.streamlit.app" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>Fibonacci millas-kilómetros</span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-4eso">4.º ESO</span>
+              </span>
+            </div>
+          </a>
+        </li>
+
+        <li data-curso="3eso 4eso">
+          <a class="tarjeta-link" href="https://app-eso-mates004.streamlit.app" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>Espiral de Teodoro</span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-4eso">4.º ESO</span>
+              </span>
+            </div>
+          </a>
+        </li>
+
+        <li data-curso="4eso">
+          <a class="tarjeta-link" href="https://app-eso-mates005.streamlit.app" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>Interés compuesto</span>
+              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+            </div>
+          </a>
+        </li>
+
+        <li data-curso="3eso">
+          <a class="tarjeta-link" href="https://app-eso-mates006.streamlit.app" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>Lectura de soroban</span>
+              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+            </div>
+          </a>
+        </li>
+
+        <li data-curso="3eso">
+          <a class="tarjeta-link" href="https://app-eso-mates007.streamlit.app" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>División Trachtenberg</span>
+              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+            </div>
+          </a>
+        </li>
+
+        <li data-curso="3eso 4eso">
+          <a class="tarjeta-link" href="https://app-eso-mates008.streamlit.app" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>Producto de polinomios en tabla</span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-4eso">4.º ESO</span>
+              </span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COLUMNA 2: DOCUMENTOS PDF                                           -->
+    <!-- =================================================================== -->
+    <section class="columna col-pdf">
+      <h2>📄 Documentos PDF</h2>
+      <ul>
+        <li class="vacio-aviso" data-curso="todos">Próximamente: fichas y apuntes en PDF.</li>
+
+        <!-- PLANTILLA PARA AÑADIR DOCUMENTOS PDF:
+        <li data-curso="4eso">
+          <a class="tarjeta-link" href="RUTA_O_ENLACE_AL_ARCHIVO.pdf" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>Título del documento PDF</span>
+              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+            </div>
+            <span class="descripcion">Breve descripción opcional</span>
+          </a>
+        </li>
+        -->
+        <li data-curso="3eso">
+          <a class="tarjeta-link" href="https://drive.proton.me/urls/VVD6RN6FJ0#tMhk0Tu3CO8V" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>Resumen ud 3.pdf</span>
+              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+            </div>
+            <span class="descripcion">Breve descripción opcional</span>
+          </a>
+        </li>
+
+        <li data-curso="4eso">
+          <a class="tarjeta-link" href="https://drive.proton.me/urls/ZV0RQ236VG#I0NaXCvouKPM" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>problemas polinomios - suma y resta.pdf</span>
+              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+            </div>
+            <span class="descripcion">Breve descripción opcional</span>
+          </a>
+        </li>
+        
+      </ul>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COLUMNA 3: OTRAS HERRAMIENTAS (EDUBLOCKS, NUMWORKS, COLAB...)       -->
+    <!-- =================================================================== -->
+    <section class="columna col-otros">
+      <h2>🛠️ Herramientas y Programación</h2>
+      <ul>
+        <li data-curso="3eso 4eso">
+          <a class="tarjeta-link" href="https://www.numworks.com/emulator/graphing/" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>NumWorks - Calculadora gráfica</span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-4eso">4.º ESO</span>
+              </span>
+            </div>
+          </a>
+        </li>
+
+        <li data-curso="4eso">
+          <a class="tarjeta-link" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/2CZmBXLOdZ2FSjHffzqG" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>EduBlocks - Teorema del resto</span>
+              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+            </div>
+          </a>
+        </li>
+
+        <li data-curso="4eso">
+          <a class="tarjeta-link" href="https://drive.proton.me/urls/J0F6A8SAB0#xFlF7PouZTED" target="_blank" rel="noopener">
+            <div class="tarjeta-cabecera">
+              <span>EduBlocks - Actividad teorema del resto .pdf</span>
+              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+            </div>
+          </a>
+        </li>
+
+      </ul>
+    </section>
+
+  </main>
+
+  <script>
+    const botones = document.querySelectorAll('.btn-filtro');
+    const elementos = document.querySelectorAll('li[data-curso]');
+
+    botones.forEach(boton => {
+      boton.addEventListener('click', () => {
+        // Actualizar estado activo del botón
+        botones.forEach(b => b.classList.remove('activo'));
+        boton.classList.add('activo');
+
+        const filtro = boton.getAttribute('data-filtro');
+
+        // Mostrar u ocultar cada tarjeta según su atributo data-curso
+        elementos.forEach(item => {
+          const cursos = item.getAttribute('data-curso').split(' ');
+          if (filtro === 'todos' || cursos.includes('todos') || cursos.includes(filtro)) {
+            item.classList.remove('oculto');
+          } else {
+            item.classList.add('oculto');
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
