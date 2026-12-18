@@ -466,7 +466,7 @@
         </li>
 
         <li data-curso="4eso">
-          <a class="tarjeta-link" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/2CZmBXLOdZ2FSjHffzqG" target="_blank" rel="noopener">
+          <a class="tarjeta-link" data-track="EduBlocks - Teorema del resto" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/2CZmBXLOdZ2FSjHffzqG" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>EduBlocks - Teorema del resto</span>
               <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
@@ -484,7 +484,7 @@
         </li>
 
         <li data-curso="3eso">
-          <a class="tarjeta-link" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/B7gbxIuwGeNpI5ymo0hi" target="_blank" rel="noopener">
+          <a class="tarjeta-link" data-track="EduBlocks - Población Villanueva y Cabanillas" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/B7gbxIuwGeNpI5ymo0hi" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>EduBlocks - Población de Villanueva y de Cabanillas</span>
               <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
@@ -493,7 +493,7 @@
         </li>
 
         <li data-curso="3eso">
-          <a class="tarjeta-link" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/En25PzsSP8nrLNqAyfTB" target="_blank" rel="noopener">
+          <a class="tarjeta-link" data-track="EduBlocks - Población lince ibérico" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/En25PzsSP8nrLNqAyfTB" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>EduBlocks - Población del lince ibérico</span>
               <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
@@ -507,18 +507,17 @@
   </main>
 
   <script>
+    // --- 1. Filtros por curso ---
     const botones = document.querySelectorAll('.btn-filtro');
     const elementos = document.querySelectorAll('li[data-curso]');
 
     botones.forEach(boton => {
       boton.addEventListener('click', () => {
-        // Actualizar estado activo del botón
         botones.forEach(b => b.classList.remove('activo'));
         boton.classList.add('activo');
 
         const filtro = boton.getAttribute('data-filtro');
 
-        // Mostrar u ocultar cada tarjeta según su atributo data-curso
         elementos.forEach(item => {
           const cursos = item.getAttribute('data-curso').split(' ');
           if (filtro === 'todos' || cursos.includes('todos') || cursos.includes(filtro)) {
@@ -527,6 +526,34 @@
             item.classList.add('oculto');
           }
         });
+      });
+    });
+
+    // --- 2. Registro de visitas en Google Sheets (mismo webhook que Streamlit) ---
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyfSY5MFOUImo15ketiKTAwMcuHc_pv0snYK_R7oda2l7CH8xeCG1apRLdSpohxDdgn/exec";
+
+    document.querySelectorAll('a[data-track]').forEach(enlace => {
+      enlace.addEventListener('click', () => {
+        const nombrePagina = enlace.getAttribute('data-track');
+        const storageKey = "visita_registrada_" + nombrePagina;
+
+        // Evita contar doble si el alumno hace varios clics en la misma sesión
+        try {
+          if (sessionStorage.getItem(storageKey)) return;
+          sessionStorage.setItem(storageKey, "1");
+        } catch (e) {}
+
+        fetch("https://ipapi.co/json/")
+          .then(res => res.json())
+          .then(data => {
+            const lugar = [data.city, data.region, data.country_name].filter(Boolean).join(" - ") || "Desconocida";
+            const url = `${WEBHOOK_URL}?pagina=${encodeURIComponent(nombrePagina)}&ubicacion=${encodeURIComponent(lugar)}`;
+            fetch(url, { mode: "no-cors", keepalive: true });
+          })
+          .catch(() => {
+            const url = `${WEBHOOK_URL}?pagina=${encodeURIComponent(nombrePagina)}&ubicacion=No%20detectada`;
+            fetch(url, { mode: "no-cors", keepalive: true });
+          });
       });
     });
   </script>
