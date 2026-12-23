@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recursos y enlaces de clase</title>
+  <title>Recursos y enlaces de clase - IES Newton-Salas</title>
+
+  <!-- Favicon (icono en la pestaña y barra del navegador) -->
+  <link rel="icon" type="image/png" href="icono_ns.png">
+  <link rel="icon" type="image/x-icon" href="icono_ns.ico">
+  <link rel="apple-touch-icon" href="icono_ns.png">
+
   <style>
     :root {
       --bg-page: #f1f5f9;
@@ -11,7 +17,7 @@
       --text-muted: #475569;
       --card-bg: #ffffff;
       --border-light: #e2e8f0;
-      
+
       /* Colores por categoría */
       --accent-streamlit: #0284c7; /* Azul cielo */
       --accent-pdf: #dc2626;       /* Rojo documento */
@@ -34,7 +40,7 @@
 
     /* Cabecera y barra de filtros */
     header {
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
       border-bottom: 2px solid #cbd5e1;
       padding-bottom: 1rem;
       display: flex;
@@ -44,31 +50,66 @@
       gap: 1rem;
     }
 
+    .titulo-con-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-header {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
     h1 {
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       margin: 0;
       color: #0f172a;
     }
 
-    .filtros {
+    .controles-filtros {
       display: flex;
+      flex-direction: column;
       gap: 0.5rem;
-      flex-wrap: wrap;
+      align-items: flex-end;
     }
 
-    .btn-filtro {
+    @media (max-width: 700px) {
+      .controles-filtros {
+        align-items: flex-start;
+      }
+    }
+
+    .filtros {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filtros-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 0.25rem;
+    }
+
+    .btn-filtro, .btn-ev {
       background: #ffffff;
       border: 1px solid #cbd5e1;
       color: #334155;
-      padding: 0.45rem 1rem;
+      padding: 0.38rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .btn-filtro:hover {
+    .btn-filtro:hover, .btn-ev:hover {
       background: #e2e8f0;
     }
 
@@ -76,6 +117,42 @@
       background: #0f172a;
       color: #ffffff;
       border-color: #0f172a;
+    }
+
+    .btn-ev.activo {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    /* Pestañas de vista (General vs Solo PDF) */
+    .pestanas {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .btn-pestana {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-bottom: -2px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-pestana:hover {
+      color: #0f172a;
+    }
+
+    .btn-pestana.activa {
+      color: #0f172a;
+      border-bottom-color: #0f172a;
     }
 
     /* Rejilla de 3 columnas */
@@ -90,6 +167,30 @@
       .grid-columnas {
         grid-template-columns: 1fr;
       }
+    }
+
+    /* Cuando se activa la pestaña "Solo PDF" */
+    .grid-columnas.solo-pdf {
+      grid-template-columns: 1fr;
+    }
+
+    .grid-columnas.solo-pdf .col-streamlit,
+    .grid-columnas.solo-pdf .col-otros {
+      display: none;
+    }
+
+    .grid-columnas.solo-pdf .col-pdf ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .grid-columnas.solo-pdf .col-pdf li {
+      margin-bottom: 0;
+    }
+
+    .grid-columnas.solo-pdf .vacio-aviso {
+      grid-column: 1 / -1;
     }
 
     /* Contenedor de cada columna */
@@ -145,8 +246,9 @@
       color: #0f172a;
       font-weight: 600;
       text-decoration: none;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       transition: all 0.15s ease-in-out;
+      height: 100%;
     }
 
     a.tarjeta-link:hover {
@@ -174,14 +276,16 @@
 
     .etiquetas {
       display: flex;
-      gap: 0.3rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.25rem;
       flex-shrink: 0;
     }
 
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 0.15rem 0.45rem;
+      padding: 0.12rem 0.42rem;
       border-radius: 5px;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -199,6 +303,24 @@
       border: 1px solid #c7d2fe;
     }
 
+    .badge-ev1 {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    .badge-ev2 {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .badge-ev3 {
+      background: #fae8ff;
+      color: #86198f;
+      border: 1px solid #f5d0fe;
+    }
+
     .descripcion {
       display: block;
       font-size: 0.85rem;
@@ -211,112 +333,150 @@
       font-size: 0.9rem;
       color: var(--text-muted);
       font-style: italic;
-      padding: 0.5rem 0;
+      padding: 0.25rem 0 0.5rem 0;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Enlaces y recursos de clase</h1>
-    <div class="filtros" role="group" aria-label="Filtrar recursos por curso">
-      <button class="btn-filtro activo" data-filtro="todos">Todos</button>
-      <button class="btn-filtro" data-filtro="3eso">3.º ESO</button>
-      <button class="btn-filtro" data-filtro="4eso">4.º ESO</button>
+    <div class="titulo-con-logo">
+      <img src="icono_ns.png" alt="Logo IES NS" class="logo-header">
+      <h1>Enlaces y recursos de clase</h1>
+    </div>
+
+    <div class="controles-filtros">
+      <div class="filtros" role="group" aria-label="Filtrar recursos por curso">
+        <span class="filtros-label">Curso:</span>
+        <button class="btn-filtro activo" data-filtro="todos">Todos</button>
+        <button class="btn-filtro" data-filtro="3eso">3.º ESO</button>
+        <button class="btn-filtro" data-filtro="4eso">4.º ESO</button>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar recursos por evaluación">
+        <span class="filtros-label">Evaluación:</span>
+        <button class="btn-ev activo" data-ev="todas">Todas</button>
+        <button class="btn-ev" data-ev="ev1">1.ª Ev.</button>
+        <button class="btn-ev" data-ev="ev2">2.ª Ev.</button>
+        <button class="btn-ev" data-ev="ev3">3.ª Ev.</button>
+      </div>
     </div>
   </header>
 
-  <main class="grid-columnas">
+  <!-- Pestañas para alternar entre la vista general y la vista ampliada de PDFs -->
+  <nav class="pestanas" aria-label="Vistas de la página">
+    <button class="btn-pestana activa" data-vista="general">📚 Vista general (3 columnas)</button>
+    <button class="btn-pestana" data-vista="pdf">📄 Solo Documentos PDF</button>
+  </nav>
+
+  <main class="grid-columnas" id="contenedor-principal">
     <!-- =================================================================== -->
     <!-- COLUMNA 1: APPS DE STREAMLIT Y REGISTRO DE VISITAS                  -->
     <!-- =================================================================== -->
     <section class="columna col-streamlit">
       <h2>📊 Apps Streamlit y Registro</h2>
       <ul>
-        <!-- data-curso="todos" hace que este elemento se muestre siempre -->
-        <li data-curso="todos">
+        <!-- data-curso="todos" y data-ev="todas" hacen que se muestre siempre -->
+        <li data-curso="todos" data-ev="todas">
           <a class="tarjeta-link tarjeta-destacada" href="https://docs.google.com/spreadsheets/d/1IG_IXH3mvbfKKOdbHA7PuZ08avQ8C3_4cBRZeE2eHKU/edit?usp=sharing" target="_blank" rel="noopener">
             Registro de visitas a Streamlit y EduBlocks
             <span class="descripcion">Hoja de cálculo de registro de visitas</span>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://app-eso-mates001.streamlit.app" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Decimal a fracción</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://app-eso-mates002.streamlit.app" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Fracción unitaria</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso 4eso">
+        <li data-curso="3eso 4eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://app-eso-mates003.streamlit.app" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Fibonacci millas-kilómetros</span>
               <span class="etiquetas">
                 <span class="badge badge-3eso">3.º ESO</span>
                 <span class="badge badge-4eso">4.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
               </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso 4eso">
+        <li data-curso="3eso 4eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://app-eso-mates004.streamlit.app" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Espiral de Teodoro</span>
               <span class="etiquetas">
                 <span class="badge badge-3eso">3.º ESO</span>
                 <span class="badge badge-4eso">4.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
               </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="4eso">
+        <li data-curso="4eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://app-eso-mates005.streamlit.app" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Interés compuesto</span>
-              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-4eso">4.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://app-eso-mates006.streamlit.app" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Lectura de soroban</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://app-eso-mates007.streamlit.app" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>División Trachtenberg</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso 4eso">
+        <li data-curso="3eso 4eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://app-eso-mates008.streamlit.app" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Producto de polinomios en tabla</span>
               <span class="etiquetas">
                 <span class="badge badge-3eso">3.º ESO</span>
                 <span class="badge badge-4eso">4.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
               </span>
             </div>
           </a>
@@ -330,129 +490,160 @@
     <section class="columna col-pdf">
       <h2>📄 Documentos PDF</h2>
       <ul>
-        <li class="vacio-aviso" data-curso="todos">Apuntes y ejercicios en PDF.</li>
+        <li class="vacio-aviso" data-curso="todos" data-ev="todas">Apuntes y ejercicios en PDF.</li>
 
-        <!-- PLANTILLA PARA AÑADIR DOCUMENTOS PDF:
-        <li data-curso="4eso">
+        <!-- PLANTILLA PARA AÑADIR NUEVOS DOCUMENTOS PDF (ej. 2.ª evaluación):
+        <li data-curso="4eso" data-ev="ev2">
           <a class="tarjeta-link" href="RUTA_O_ENLACE_AL_ARCHIVO.pdf" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Título del documento PDF</span>
-              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-4eso">4.º ESO</span>
+                <span class="badge badge-ev2">2.ª Ev.</span>
+              </span>
             </div>
             <span class="descripcion">Breve descripción opcional</span>
           </a>
         </li>
         -->
-        
-        <li data-curso="3eso">
+
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://drive.proton.me/urls/DS4318JDV0#BagXd7TMrqYq" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Utilización del ábaco soroban - unidad 1.pdf</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
             <span class="descripcion">Qué es el ábaco soroban y cómo se anotan y leen números en él.</span>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://drive.proton.me/urls/E8J2HY3DJ8#WnthR2kJQyKH" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Utilización del ábaco soroban - unidad 2.pdf</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
             <span class="descripcion">Realización de sumas y restas en el ábaco soroban.</span>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://drive.proton.me/urls/VVD6RN6FJ0#tMhk0Tu3CO8V" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Resumen ud 3.pdf</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
-            <!--<span class="descripcion">Breve descripción opcional</span>-->
           </a>
         </li>
 
-        <li data-curso="4eso">
+        <li data-curso="4eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://drive.proton.me/urls/ZV0RQ236VG#I0NaXCvouKPM" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Problemas polinomios - suma y resta.pdf</span>
-              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-4eso">4.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
-            <!--<span class="descripcion">Breve descripción opcional</span>-->
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://drive.proton.me/urls/MXRSDN8A90#Ivy7VaQkoww9" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Problema de interés compuesto e inflación - ud 3.pdf</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
-            <!--<span class="descripcion">Breve descripción opcional</span>-->
           </a>
         </li>
 
-        <li data-curso="4eso">
+        <li data-curso="4eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://drive.proton.me/urls/XNA29JQH8C#hJhwOLAA9QrS" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
-              <span>Ejercicios y problemas de división de polinomios.pdf<span>
-              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+              <span>Ejercicios y problemas de división de polinomios.pdf</span>
+              <span class="etiquetas">
+                <span class="badge badge-4eso">4.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
-            <!--<span class="descripcion">Breve descripción opcional</span>-->
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://drive.proton.me/urls/AVZHT1JDF8#8Wk1PqyItth7" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
-              <span>Actividad en grupo, de problemas ud 3 </span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span>Actividad en grupo, de problemas ud 3</span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
             <span class="descripcion">Actividad por parejas - problemas ud 3.pdf</span>
           </a>
         </li>
 
-        <li data-curso="4eso">
+        <li data-curso="4eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://drive.proton.me/urls/D548Q10W14#M9NrVHQ5ysz8" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Actividades de división de polinomios.pdf</span>
-              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-4eso">4.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
             <span class="descripcion">Actividades de división de polinomios</span>
           </a>
         </li>
 
-        <li data-curso="4eso">
+        <li data-curso="4eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://drive.proton.me/urls/J0F6A8SAB0#xFlF7PouZTED" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>EduBlocks - Actividad teorema del resto.pdf</span>
-              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-4eso">4.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://drive.proton.me/urls/J30H8ETREM#1unI0bYWTmFG" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Lectura y actividades para Navidad - 3º ESO.pdf</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
-            <!--<span class="descripcion">Breve descripción opcional</span>-->
           </a>
         </li>
 
-        <li data-curso="4eso">
+        <li data-curso="4eso" data-ev="ev1">
           <a class="tarjeta-link" href="https://drive.proton.me/urls/18YAZNHQTR#QHAh83z4IWvn" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Lectura y actividades para Navidad - 4º ESO.pdf</span>
-              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-4eso">4.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
             <span class="descripcion">Lectura y actividades para Navidad</span>
           </a>
         </li>
-                
+
       </ul>
     </section>
 
@@ -462,7 +653,7 @@
     <section class="columna col-otros">
       <h2>🛠️ Herramientas y Programación</h2>
       <ul>
-        <li data-curso="3eso 4eso">
+        <li data-curso="3eso 4eso" data-ev="todas">
           <a class="tarjeta-link" href="https://www.numworks.com/emulator/graphing/" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>NumWorks - Calculadora gráfica</span>
@@ -474,65 +665,86 @@
           </a>
         </li>
 
-        <li data-curso="4eso">
+        <li data-curso="4eso" data-ev="ev1">
           <a class="tarjeta-link" data-track="EduBlocks - Teorema del resto" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/2CZmBXLOdZ2FSjHffzqG" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>EduBlocks - Teorema del resto</span>
-              <span class="etiquetas"><span class="badge badge-4eso">4.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-4eso">4.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" data-track="EduBlocks - Población Villanueva y Cabanillas" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/B7gbxIuwGeNpI5ymo0hi" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>EduBlocks - Población de Villanueva y de Cabanillas</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" data-track="EduBlocks - Población lince ibérico" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/En25PzsSP8nrLNqAyfTB" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>EduBlocks - Población del lince ibérico</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" data-track="EduBlocks - Usuarios de Spotify" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/3amWUQuSlvFdxR15rToz" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>EduBlocks - Usuarios de Spotify</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" data-track="Google Colab - Usuarios de Spotify" href="https://colab.research.google.com/drive/1jLa1TQfZNJ1kFF82pRl5zkmi2rG4ajee?usp=sharing" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Google Colab - Usuarios de Spotify</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" data-track="EduBlocks - Ecuación de segundo grado" href="https://app.edublocks.org/project/aMEwYxfISUM1M73ZEs6JEccEPs62/9gBrL5iuVvCGZKR1ZF1w" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>EduBlocks - Ecuación de segundo grado</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
 
-        <li data-curso="3eso">
+        <li data-curso="3eso" data-ev="ev1">
           <a class="tarjeta-link" data-track="Google Colab - Ecuación de segundo grado" href="https://colab.research.google.com/drive/1IeVCIccVHfe3sVbpRhepoH_TvXKIUaWi?usp=sharing" target="_blank" rel="noopener">
             <div class="tarjeta-cabecera">
               <span>Google Colab - Ecuación de segundo grado</span>
-              <span class="etiquetas"><span class="badge badge-3eso">3.º ESO</span></span>
+              <span class="etiquetas">
+                <span class="badge badge-3eso">3.º ESO</span>
+                <span class="badge badge-ev1">1.ª Ev.</span>
+              </span>
             </div>
           </a>
         </li>
@@ -543,29 +755,66 @@
   </main>
 
   <script>
-    // --- 1. Filtros por curso ---
-    const botones = document.querySelectorAll('.btn-filtro');
-    const elementos = document.querySelectorAll('li[data-curso]');
+    // --- 1. Pestañas de vista (General vs Solo PDF) ---
+    const btnPestanas = document.querySelectorAll('.btn-pestana');
+    const contenedorPrincipal = document.getElementById('contenedor-principal');
 
-    botones.forEach(boton => {
-      boton.addEventListener('click', () => {
-        botones.forEach(b => b.classList.remove('activo'));
-        boton.classList.add('activo');
+    btnPestanas.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btnPestanas.forEach(b => b.classList.remove('activa'));
+        btn.classList.add('activa');
 
-        const filtro = boton.getAttribute('data-filtro');
-
-        elementos.forEach(item => {
-          const cursos = item.getAttribute('data-curso').split(' ');
-          if (filtro === 'todos' || cursos.includes('todos') || cursos.includes(filtro)) {
-            item.classList.remove('oculto');
-          } else {
-            item.classList.add('oculto');
-          }
-        });
+        if (btn.getAttribute('data-vista') === 'pdf') {
+          contenedorPrincipal.classList.add('solo-pdf');
+        } else {
+          contenedorPrincipal.classList.remove('solo-pdf');
+        }
       });
     });
 
-    // --- 2. Registro de visitas en Google Sheets (mismo webhook que Streamlit) ---
+    // --- 2. Filtros combinados por curso y evaluación ---
+    const botonesCurso = document.querySelectorAll('.btn-filtro');
+    const botonesEv = document.querySelectorAll('.btn-ev');
+    const elementos = document.querySelectorAll('li[data-curso]');
+
+    let cursoActivo = 'todos';
+    let evActiva = 'todas';
+
+    function aplicarFiltros() {
+      elementos.forEach(item => {
+        const cursos = item.getAttribute('data-curso').split(' ');
+        const evs = (item.getAttribute('data-ev') || 'todas').split(' ');
+
+        const coincideCurso = (cursoActivo === 'todos' || cursos.includes('todos') || cursos.includes(cursoActivo));
+        const coincideEv = (evActiva === 'todas' || evs.includes('todas') || evs.includes(evActiva));
+
+        if (coincideCurso && coincideEv) {
+          item.classList.remove('oculto');
+        } else {
+          item.classList.add('oculto');
+        }
+      });
+    }
+
+    botonesCurso.forEach(boton => {
+      boton.addEventListener('click', () => {
+        botonesCurso.forEach(b => b.classList.remove('activo'));
+        boton.classList.add('activo');
+        cursoActivo = boton.getAttribute('data-filtro');
+        aplicarFiltros();
+      });
+    });
+
+    botonesEv.forEach(boton => {
+      boton.addEventListener('click', () => {
+        botonesEv.forEach(b => b.classList.remove('activo'));
+        boton.classList.add('activo');
+        evActiva = boton.getAttribute('data-ev');
+        aplicarFiltros();
+      });
+    });
+
+    // --- 3. Registro de visitas en Google Sheets (mismo webhook que Streamlit) ---
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyfSY5MFOUImo15ketiKTAwMcuHc_pv0snYK_R7oda2l7CH8xeCG1apRLdSpohxDdgn/exec";
 
     document.querySelectorAll('a[data-track]').forEach(enlace => {
@@ -573,7 +822,6 @@
         const nombrePagina = enlace.getAttribute('data-track');
         const storageKey = "visita_registrada_" + nombrePagina;
 
-        // Evita contar doble si el alumno hace varios clics en la misma sesión
         try {
           if (sessionStorage.getItem(storageKey)) return;
           sessionStorage.setItem(storageKey, "1");
